@@ -1,1 +1,0 @@
-使用新IR在GCU下运行PaddleDetection推理模型的问题
