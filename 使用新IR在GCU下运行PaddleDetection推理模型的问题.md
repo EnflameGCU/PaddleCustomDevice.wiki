@@ -95,7 +95,7 @@ total_time(ms): 754.0, img_num: 1
 average latency time(ms): 754.00, QPS: 1.326260
 preprocess_time(ms): 12.00, inference_time(ms): 742.00, postprocess_time(ms): 0.00
 ```
-
+**分析原因**：尚在分析中，可能和`inplace`操作相关<br/>
 **相关log**：<br/>
 [pir_debug.zip](https://github.com/user-attachments/files/17489267/pir_debug.zip)
 
@@ -117,7 +117,7 @@ def func(x, y, z):
     return x + y + z
 ```
 
-设置`export CUSTOM_DEVICE_BLACK_LIST="elementwise_add"`将会产生coredump：
+设置`export CUSTOM_DEVICE_BLACK_LIST="elementwise_add"`将会产生`coredump`：
 
 ```bashbegin: RunInstructionBase OP id:4 name:pd_op.add_ type:kCpuSync runs on MainThread
 Before: Place(cpu) Op(pd_op.add_), inputs:{z:[dtype=float;place=Place(gcu:0);dim=2, 32;lod={};], 0x385799f01729677274176180744_inner_var_6:[dtype=float;place=Place(cpu);dim=2, 32;lod={};]}, outputs:{0x385799f01729677274176180744_inner_var_6:[dtype=float;place=Place(cpu);dim=2, 32;lod={};, tmp_2:[dtype=;place=;dim=;lod={};]}.
