@@ -10,9 +10,9 @@
 
 #### 2.1 `python`端自定义`pass`无法使能【已有结论】
 
-**问题现象**：新`IR`推理过程中无法使能`paddle.incubate.passes.ir.RegisterPass`注册的`custom`自定义`pass`。
-**分析原因**：`AnalysisPredictor` 创建过程中会关闭`IrOptim`优化，相关[代码片段](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/fluid/inference/api/analysis_predictor.cc#L389C3-L398C4)。
-**初步结论**：经沟通，相关功能官方开发中。
+**问题现象**：新`IR`推理过程中无法使能`paddle.incubate.passes.ir.RegisterPass`注册的`custom`自定义`pass`。<br/>
+**分析原因**：`AnalysisPredictor` 创建过程中会关闭`IrOptim`优化，相关[代码片段](https://github.com/PaddlePaddle/Paddle/blob/develop/paddle/fluid/inference/api/analysis_predictor.cc#L389C3-L398C4)。<br/>
+**初步结论**：经沟通，相关功能官方开发中。<br/>
 
 #### 2.2 算子校验失败【已修复】
 
@@ -32,12 +32,12 @@ RuntimeError: (PreconditionNotMet) op [pd_op.reshape] kernel output args (2) def
   [Hint: Expected op_item->num_results() == output_defs.size(), but received op_item->num_results():1 != output_defs.size():2.] (at /paddle/paddle/fluid/pir/transforms/pd_op_to_kernel_pass.cc:2486)
 ```
 
-**分析原因**：`ReshapeKernel`等带有`xshape`输出的`kernels`接口变更或者`logsumexp`属性类型变更等。
+**分析原因**：`ReshapeKernel`等带有`xshape`输出的`kernels`接口变更或者`logsumexp`属性类型变更等。<br/>
 **初步结论**：`PaddleCustomDevice`中更新接口，[PR](https://github.com/PaddlePaddle/PaddleCustomDevice/pull/1423)。
 
 #### 2.3 网络精度异常
 
-**问题现象**：新`IR`推理流程跑通后推理精度异常。
+**问题现象**：新`IR`推理流程跑通后推理精度异常。<br/>
 
 1. `GCU`结果数据：
 
@@ -96,7 +96,9 @@ average latency time(ms): 754.00, QPS: 1.326260
 preprocess_time(ms): 12.00, inference_time(ms): 742.00, postprocess_time(ms): 0.00
 ```
 
-**相关log**：
+**相关log**：<br/>
+[pir_debug.zip](https://github.com/user-attachments/files/17489267/pir_debug.zip)
+
 
 #### 2.4 算子黑名单功能支持待完善
 
