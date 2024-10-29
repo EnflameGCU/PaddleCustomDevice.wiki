@@ -13,7 +13,8 @@
 
 ### 2. 当前流程概述
 
-![](C:\Users\zhengjun.wang\Desktop\program.jpg)
+[program.pdf](https://github.com/user-attachments/files/17557941/program.pdf)
+
 
 * `inference`的整图来自于模型文件和权重，动转静的整图来自于`layer`的`forward StaticFunction`（前向、反向分开）；
 * 都有通用`pass`优化的过程；
