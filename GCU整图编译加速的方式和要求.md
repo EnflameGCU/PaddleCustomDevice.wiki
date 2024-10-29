@@ -13,7 +13,7 @@
 
 ### 2. 当前流程概述
 
-[program.pdf](https://github.com/user-attachments/files/17557941/program.pdf)
+流程图：[program_run.pdf](https://github.com/user-attachments/files/17558043/program_run.pdf)
 
 
 * `inference`的整图来自于模型文件和权重，动转静的整图来自于`layer`的`forward StaticFunction`（前向、反向分开）；
