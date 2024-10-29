@@ -26,7 +26,7 @@
 
 动转静`forward_program`例子：
 
-```
+```mlir
 {
     (%0) = "builtin.parameter" [id:64] () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"linear_0.b_0",persistable:[true],stop_gradient:[false],trainable:[true]} : () -> builtin.tensor<10xf32>
     (%1) = "builtin.parameter" [id:65] () {is_distributed:[false],is_parameter:[true],need_clip:[true],parameter_name:"linear_0.w_0",persistable:[true],stop_gradient:[false],trainable:[true]} : () -> builtin.tensor<784x10xf32>
@@ -44,7 +44,7 @@
 
 动转静`backward_program`例子：
 
-```
+```mlir
 {
     ^kw:%kwarg_output_grad_0, %kwarg_middle_0, %kwarg_middle_1, %kwarg_linear_0.w_0, %kwarg_linear_0.b_0
     (%0, %1) = "pd_op.add_grad" [id:75] (%kwarg_middle_1, %kwarg_linear_0.b_0, %kwarg_output_grad_0) {axis:(Int32)-1,stop_gradient:[false,false]} : (builtin.tensor<16x10xf32>, builtin.tensor<10xf32>, builtin.tensor<16x10xf32>) -> builtin.tensor<16x10xf32>, builtin.tensor<10xf32>
