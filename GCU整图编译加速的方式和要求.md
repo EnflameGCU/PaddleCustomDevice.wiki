@@ -90,6 +90,7 @@
 * `PadlePaddle`主框架接入的适配（根据方案）；
 * `PaddleCustomDevice`需要看到`PIR`体系并能进行计算图增删改查操作；
 * `PaddleCustomDevice`能获取到运行时的`Scope`等；
+* 支持配置整网的`layout`以获取最佳加速效果，如`CV`类整网以`NHWC`数据格式执行；
 * `GCU`整图加速方案需要有开关，可以方便隔离和调测。
 
 
