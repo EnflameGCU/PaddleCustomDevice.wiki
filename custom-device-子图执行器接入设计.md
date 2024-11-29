@@ -69,7 +69,7 @@ class CustomEngineInstruction : public InstructionBase {
   const std::string& Name() const override { return op_name_; }
 
   void SetCustomEngine(void* custom_engine) { custom_engine_ = custom_engine; }
-  void SetValueExecInfo(DeletePtr custom_engine_deleter) {
+  void SetCustomEngineDeleter(DeletePtr custom_engine_deleter) {
     custom_engine_deleter = custom_engine_deleter;
   }
 
