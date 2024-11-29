@@ -50,7 +50,7 @@
 ### 3. `custom device`子图执行器接入设计
 详细方案：[custom device 子图执行器接入机制](https://docs.qq.com/pdf/DWWViTWdjcHhmc1di)
 #### 3.1 CustomEngineInstruction的数据设计
-执行阶段的CustomEngineInstruction继承自InstructionBase，包含基本的Operation、ValueExecutionInfo等成员，新增子图的执行器相关成员：
+执行阶段的CustomEngineInstruction继承自InstructionBase，包含基本的Operation、ValueExecutionInfo等成员，新增子图的执行引擎相关成员：
 ```c++
 class CustomEngineInstruction : public InstructionBase {
  public:
