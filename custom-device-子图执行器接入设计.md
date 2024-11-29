@@ -67,6 +67,12 @@ class CustomEngineInstruction : public InstructionBase {
 
   const std::string& Name() const override { return op_name_; }
 
+  ~CustomEngineInstruction() override {
+    if (custom_engine_deleter) {
+      custom_engine_deleter(custom_engine_);
+    }
+  }
+
  private:
 
   // 其他的成员函数和成员变量
