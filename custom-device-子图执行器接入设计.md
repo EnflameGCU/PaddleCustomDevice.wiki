@@ -55,14 +55,13 @@
 class CustomEngineInstruction : public InstructionBase {
  public:
   typedef void (*DeletePtr)(void*);
-  CustomEngineInstruction(size_t id,
-                          const phi::Place& place,
+  CustomEngineInstruction(size_t id, const phi::Place& place,
                           ::pir::Operation* op,
                           const ValueExecutionInfo* value_exec_info);
 
   ::pir::Operation* Operation() const override { return op_; }
   ValueExecutionInfo* ValueExecInfo() { return value_exec_info_; }
-  void * CustomEngine() { return custom_engine_; }
+  void* CustomEngine() { return custom_engine_; }
 
   void Run() override;
 
@@ -80,7 +79,6 @@ class CustomEngineInstruction : public InstructionBase {
   }
 
  private:
-
   // 其他的成员函数和成员变量
 
   std::string op_name_ = "pd_op.custom_engine";
@@ -89,8 +87,8 @@ class CustomEngineInstruction : public InstructionBase {
 
   ValueExecutionInfo* value_exec_info_;  // not owned
 
-  void *custom_engine_{nullptr};  // not owned
-  DeletePtr custom_engine_deleter_{nullptr}; 
+  void* custom_engine_{nullptr};  // not owned
+  DeletePtr custom_engine_deleter_{nullptr};
 };
 ```
 构造函数中初始化子图引擎：
