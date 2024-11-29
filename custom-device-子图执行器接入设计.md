@@ -54,6 +54,7 @@
 ```c++
 class CustomEngineInstruction : public InstructionBase {
  public:
+  typedef void (*DeletePtr)(void*);
   CustomEngineInstruction(size_t id,
                           const phi::Place& place,
                           ::pir::Operation* op,
@@ -67,14 +68,14 @@ class CustomEngineInstruction : public InstructionBase {
 
   const std::string& Name() const override { return op_name_; }
 
-  void SetValueExecInfo(cosnt ValueExecutionInfo* value_exec_info) {
-    value_exec_info_ = value_exec_info_;
-  }
   void SetCustomEngine(void* custom_engine) { custom_engine_ = custom_engine; }
+  void SetValueExecInfo(DeletePtr custom_engine_deleter) {
+    custom_engine_deleter = custom_engine_deleter;
+  }
 
   ~CustomEngineInstruction() override {
-    if (custom_engine_deleter) {
-      custom_engine_deleter(custom_engine_);
+    if (custom_engine_deleter_) {
+      custom_engine_deleter_(custom_engine_);
     }
   }
 
@@ -86,10 +87,10 @@ class CustomEngineInstruction : public InstructionBase {
   phi::Place place_;
   ::pir::Operation* op_{nullptr};  // not owned
 
-  const ValueExecutionInfo* value_exec_info_;  // not owned
+  ValueExecutionInfo* value_exec_info_;  // not owned
 
-  const void *custom_engine_{nullptr};  // not owned
-  const std::function<void(void *)> custom_engine_deleter{nullptr}; 
+  void *custom_engine_{nullptr};  // not owned
+  DeletePtr custom_engine_deleter_{nullptr}; 
 };
 ```
 构造函数中初始化子图引擎：
