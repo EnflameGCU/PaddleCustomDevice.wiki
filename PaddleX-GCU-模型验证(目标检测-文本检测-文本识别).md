@@ -20,7 +20,7 @@ mkdir -p output && mkdir -p output/${MODEL_NAME} && mkdir -p output/${MODEL_NAME
 
 ## 3. 模型验证
 ### 3.1 目标检测
-执行脚本：</b>
+执行脚本：</br>
 执行方法：脚本置于PaddleX根目录，运行以下命令
 ```bash
 bash test_obj_detection.sh -n PP-YOLOE_plus-L -m evaluate -d gcu:0
@@ -57,10 +57,10 @@ DONE (t=13.15s).
 I1203 16:52:56.371270 2263019 runtime.cc:124] Backend GCU finalize device:0
 I1203 16:52:56.371306 2263019 runtime.cc:98] Backend GCU Finalize
 ```
-**另外说明：通过`paddlex`执行`PP-YOLOE_plus-S`，因当前`repo_apis`内配置文件差异需额外指定`Evaluate.basic_config_path`，已在脚本中体现。**
+**另外说明：通过`paddlex`执行`PP-YOLOE_plus-S`，因当前`repo_apis`内配置文件差异需额外指定`Evaluate.basic_config_path`(已在脚本中体现)。**
 
 ### 3.2 文本检测
-执行脚本：</b>
+执行脚本：</br>
 执行方法：脚本置于PaddleX根目录，运行以下命令
 ```bash
 bash test_ocr_det.sh -n PP-OCRv4_mobile_det -m evaluate -d gcu:0
@@ -79,8 +79,10 @@ bash test_ocr_det.sh -n PP-OCRv4_mobile_det -m evaluate -d gcu:0
 I1204 11:38:55.943527 3012464 runtime.cc:124] Backend GCU finalize device:0
 I1204 11:38:55.943547 3012464 runtime.cc:98] Backend GCU Finalize
 ```
+**另外说明：以上验证数据使用的OCR数据集及权重由PaddleX开发同学线下提供**
+
 ### 3.3 文本识别
-执行脚本：</b>
+执行脚本：</br>
 执行方法：脚本置于PaddleX根目录，运行以下命令
 ```bash
 bash test_ocr_rec.sh -n PP-OCRv4_mobile_rec -m evaluate -d gcu:0
@@ -98,4 +100,4 @@ bash test_ocr_rec.sh -n PP-OCRv4_mobile_rec -m evaluate -d gcu:0
 I1204 11:42:16.038471 3016791 runtime.cc:124] Backend GCU finalize device:0
 I1204 11:42:16.038492 3016791 runtime.cc:98] Backend GCU Finalize
 ```
-
+**另外说明：以上验证数据使用的OCR数据集及权重由PaddleX开发同学线下提供**
