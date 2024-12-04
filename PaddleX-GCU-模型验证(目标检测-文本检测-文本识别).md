@@ -30,7 +30,7 @@ bash test_obj_detection.sh -n PP-YOLOE_plus-L -m evaluate -d gcu:0
 其中参数：
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）目标检测模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9D%97)。当前为：`PP-YOLOE_plus-L/PP-YOLOE_plus-M/PP-YOLOE_plus-S/PP-YOLOE_plus-X/RT-DETR-H/RT-DETR-L/RT-DETR-R18/RT-DETR-R50/RT-DETR-X`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
-* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`
+* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
 执行后得到类似如下结果(evaluate for PP-YOLOE_plus-L)：
 ```bash
 [12/03 16:51:37] ppdet.metrics.coco_utils INFO: Start evaluate...
@@ -70,7 +70,7 @@ bash test_ocr_det.sh -n PP-OCRv4_mobile_det -m evaluate -d gcu:0
 其中参数：
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）文本检测模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E6%96%87%E6%9C%AC%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9D%97)。当前为：`PP-OCRv4_mobile_det/PP-OCRv4_server_det`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
-* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`
+* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
 执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_det)：
 ```bash
 [2024/12/04 11:38:55] ppocr INFO: metric eval ***************
@@ -92,7 +92,7 @@ bash test_ocr_rec.sh -n PP-OCRv4_mobile_rec -m evaluate -d gcu:0
 其中参数：
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）文本识别模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E6%96%87%E6%9C%AC%E8%AF%86%E5%88%AB%E6%A8%A1%E5%9D%97)。当前为：`PP-OCRv4_mobile_rec/PP-OCRv4_server_rec`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
-* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`
+* -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
 执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_rec)：
 ```bash
 [2024/12/04 11:42:16] ppocr INFO: metric eval ***************
