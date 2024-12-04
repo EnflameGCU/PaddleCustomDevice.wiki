@@ -19,9 +19,11 @@ mkdir -p output && mkdir -p output/${MODEL_NAME} && mkdir -p output/${MODEL_NAME
 3. 参考[PaddleX模型列表（燧原 GCU）](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md)中模型的说明下载对应数据集。如，存放在`PaddleX`源码主目录下新建的`dataset`目录。
 
 ## 3. 模型验证
+辅助脚本[test_scripts.zip](https://github.com/user-attachments/files/18007481/test_scripts.zip)，解压至PaddleX根目录
+
 ### 3.1 目标检测
-执行脚本：</br>
-执行方法：脚本置于PaddleX根目录，运行以下命令
+执行脚本：test_obj_detection.sh</br>
+执行方法：运行以下命令
 ```bash
 bash test_obj_detection.sh -n PP-YOLOE_plus-L -m evaluate -d gcu:0
 ```
@@ -60,8 +62,8 @@ I1203 16:52:56.371306 2263019 runtime.cc:98] Backend GCU Finalize
 **另外说明：通过`paddlex`执行`PP-YOLOE_plus-S`，因当前`repo_apis`内配置文件差异需额外指定`Evaluate.basic_config_path`(已在脚本中体现)。**
 
 ### 3.2 文本检测
-执行脚本：</br>
-执行方法：脚本置于PaddleX根目录，运行以下命令
+执行脚本：test_ocr_det.sh</br>
+执行方法：运行以下命令
 ```bash
 bash test_ocr_det.sh -n PP-OCRv4_mobile_det -m evaluate -d gcu:0
 ```
@@ -82,8 +84,8 @@ I1204 11:38:55.943547 3012464 runtime.cc:98] Backend GCU Finalize
 **另外说明：以上验证数据使用的OCR数据集及权重由PaddleX开发同学线下提供**
 
 ### 3.3 文本识别
-执行脚本：</br>
-执行方法：脚本置于PaddleX根目录，运行以下命令
+执行脚本：test_ocr_rec.sh</br>
+执行方法：运行以下命令
 ```bash
 bash test_ocr_rec.sh -n PP-OCRv4_mobile_rec -m evaluate -d gcu:0
 ```
