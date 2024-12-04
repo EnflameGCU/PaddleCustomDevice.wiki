@@ -9,17 +9,17 @@ python -m pip install paddle_custom_gcu==3.0.0.dev20241203 -i https://www.paddle
 ```
 
 ## 2. 下载权重和推理模型及对应数据集
-1. 在`PaddleX`源码主目录下，创建`output`目录及对应的模型子目录`${MODEL_NAME}`
+1. 在`PaddleX`源码根目录下，创建`output`目录及对应的模型子目录`${MODEL_NAME}`；
 ```bash
 mkdir -p output && mkdir -p output/${MODEL_NAME} && mkdir -p output/${MODEL_NAME}/inference
 ```
-2. 参考[PaddleX模型列表（燧原 GCU）](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md)下载训练模型和推理模型。
-* 下载训练模型，用于`evaluate`，测试精度数据。训练模型存放路径：`PaddleX/output/${MODEL_NAME}`
-* 下载推理模型，用于`predict`。推理模型解压后存放路径：`PaddleX/output/${MODEL_NAME}/inference`<br>
-3. 参考[PaddleX模型列表（燧原 GCU）](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md)中模型的说明下载对应数据集。如，存放在`PaddleX`源码主目录下新建的`dataset`目录。
+2. 参考[PaddleX模型列表（燧原 GCU）](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md)下载训练模型和推理模型；
+> * 下载训练模型，用于`evaluate`，测试精度数据。训练模型存放路径：`PaddleX/output/${MODEL_NAME}`
+> * 下载推理模型，用于`predict`。推理模型解压后存放路径：`PaddleX/output/${MODEL_NAME}/inference`<br>
+3. 参考[PaddleX模型列表（燧原 GCU）](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md)中模型的说明下载对应数据集。如，存放在`PaddleX`源码根目录下新建的`dataset`目录。
 
 ## 3. 模型验证
-辅助脚本[test_scripts.zip](https://github.com/user-attachments/files/18007481/test_scripts.zip)，解压至PaddleX根目录
+验证脚本：[test_scripts.zip](https://github.com/user-attachments/files/18007481/test_scripts.zip)，解压至PaddleX根目录
 
 ### 3.1 目标检测
 执行脚本：test_obj_detection.sh<br>
@@ -31,7 +31,7 @@ bash test_obj_detection.sh -n PP-YOLOE_plus-L -m evaluate -d gcu:0
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）目标检测模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9D%97)。当前为：`PP-YOLOE_plus-L/PP-YOLOE_plus-M/PP-YOLOE_plus-S/PP-YOLOE_plus-X/RT-DETR-H/RT-DETR-L/RT-DETR-R18/RT-DETR-R50/RT-DETR-X`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
 * -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
-执行后得到类似如下结果(evaluate for PP-YOLOE_plus-L)：
+<br>执行后得到类似如下结果(evaluate for PP-YOLOE_plus-L)：
 ```bash
 [12/03 16:51:37] ppdet.metrics.coco_utils INFO: Start evaluate...
 Loading and preparing results...
@@ -71,7 +71,7 @@ bash test_ocr_det.sh -n PP-OCRv4_mobile_det -m evaluate -d gcu:0
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）文本检测模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E6%96%87%E6%9C%AC%E6%A3%80%E6%B5%8B%E6%A8%A1%E5%9D%97)。当前为：`PP-OCRv4_mobile_det/PP-OCRv4_server_det`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
 * -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
-执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_det)：
+<br>执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_det)：
 ```bash
 [2024/12/04 11:38:55] ppocr INFO: metric eval ***************
 [2024/12/04 11:38:55] ppocr INFO: precision:0.7464859437751004
@@ -93,7 +93,7 @@ bash test_ocr_rec.sh -n PP-OCRv4_mobile_rec -m evaluate -d gcu:0
 * -n  用于指定具体的模型，支持列表详见[PaddleX模型列表（燧原 GCU）文本识别模块](https://github.com/EnflameGCU/PaddleX/blob/update_model_list/docs/support_list/model_list_gcu.md#%E6%96%87%E6%9C%AC%E8%AF%86%E5%88%AB%E6%A8%A1%E5%9D%97)。当前为：`PP-OCRv4_mobile_rec/PP-OCRv4_server_rec`
 * -m  用于指定执行模式，支持`evaluate`和`predict`，默认为`evaluate`
 * -d  用于指定设备，支持`gcu`和`cpu`，默认为`gcu:0`<br>
-执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_rec)：
+<br>执行后得到类似如下结果(evaluate for PP-OCRv4_mobile_rec)：
 ```bash
 [2024/12/04 11:42:16] ppocr INFO: metric eval ***************
 [2024/12/04 11:42:16] ppocr INFO: acc:0.6374578688615412
