@@ -67,7 +67,7 @@ class ForwardMeta():
     token_to_kv_pool: KVCache = None
     attn_backend: 'AttentionBackend' = None
 ```
-从入参`qkv`及`ForwardMeta`中获取到接口所需的信息。
+需要从入参`qkv`及`ForwardMeta`中获取到接口所需的信息。
 ## 3. 算子接口
 ### 3.1 `topsfaFlashAttnVarlenFwd`
 ```c++
@@ -128,5 +128,184 @@ topsatenStatus_t TOPSATEN_EXPORT topsfaFlashAttnVarlenFwd(
     topsatenScalar_t softcap,
     const bool return_softmax,
     topsatenGenerator_t& generator,
+    topsStream_t stream = nullptr);
+```
+### 3.2 `topsvllmMemEfficientAttentionV1`
+```c++
+/**
+ * @brief Multi query kv attention operator.
+ *
+ * @param output: The output tensor.
+ * @param query: Input tensor query.
+ * @param key: Input tensor key.
+ * @param value: Input tensor value.
+ * @param attn_bias: Attention mask.
+ * @param dropout_p: Dropout probability.
+ * @param scale: Input scale.
+ * @param seqlens: Input seqlens.
+ * @param mask_mode: Attention mask mode.
+ * @param alibi_slopes: Input tensor alibi slopes.
+ * @param sliding_window: Input tensor sliding window.
+ * @param stream: Tops stream.
+ * @return topsatenStatus_t.
+ *
+ * @note Semantic<br>
+ * The core idea of MemEfficientAttentionV1 is to computes Multi-Head attention
+ * on query, key and value tensors, using dynamic block diag mask .
+ * mask_mode == 1 support dynamic block diag casual mask.
+ * mask_mode == 4 support Variable-length attention.
+ * @note Flow<br>
+ * \image html sdp_flow.png
+ *
+ * @note Parameters<br>
+ * | Parameter Name     | Dimensionality                                                     | Type                  | Default             | Format | Description                                                                                                                                                                                                                                     |
+ * |--------------------|--------------------------------------------------------------------|-----------------------|---------------------|--------|-----------------------------------------------------------------|
+ * | output             | [1, o_seq_len, o_head_num, head_size]                          | fp16/bf16/fp32/       |                     | n/a    | Output tensor.                                                      |
+ * | query              | [1, q_seq_len, q_head_num, head_size]                          | fp16/bf16/fp32/       |                     | n/a    | Input tensor of query.                                              |
+ * | key                | [1, kv_seq_len, kv_head_num, head_size]                        | fp16/bf16/fp32/       |                     | n/a    | Input tensor of key.                                                |
+ * | value              | [1, kv_seq_len, kv_head_num, head_size]                        | fp16/bf16/fp32/       |                     | n/a    | Input tensor of value.                                              |
+ * | attn_bias          | [1, 1, q_seq_len, kv_seq_len]                                  | fp16/bf16/fp32/bool   |                     | n/a    | Block diag mask.                                                    |
+ * | dropout_p          |                                                                | float                 |                     | n/a    | Dropout probability.                                                |
+ * | scale              |                                                                | float                 | 1 / sqrt(head_size) | n/a    | The scaling of QK^T before applying softmax.                        |
+ * | seqlens            | [batch]                                                        | int32_t               |                     | n/a    | A vector with len of each sequence.                                 |
+ * | mask_mode          |                                                                | int32_t               |                     | n/a    | Attention mask mode                                                 |
+ * | alibi_slopes       | [head_num]                                                     | fp32                  |                     | n/a    | Input tensor alibi slopes.                                          |
+ * | sliding_window     |                                                                | int32_t               |                     | n/a    | Input sliding window.                                               |
+ * | stream             |                                                                | topsStream_t          | nullptr             | n/a    | Tops stream handle.                                                 |
+ *
+ * @note Limitation<br>
+ * 1. The value of dropout_p must be 0.0.
+ * 2. The value of sliding_window must be 0.
+ */
+topsatenStatus_t TOPSATEN_EXPORT topsvllmMemEfficientAttentionV1(
+    topsatenTensor& output, const topsatenTensor& query,
+    const topsatenTensor& key, const topsatenTensor& value,
+    const topsatenTensor& attn_bias, const topsatenScalar_t& dropout_p,
+    const topsatenScalar_t& scale, const std::vector<int32_t>& seqlens,
+    const topsatenScalar_t& mask_mode, const topsatenTensor& alibi_slopes,
+    const topsatenScalar_t& sliding_window, topsStream_t stream = nullptr);
+```
+### 3.3 `topsvllmPagedAttentionV1`
+```c++
+/**
+ * @brief Paged attention v1 quant operator.
+ *
+ * @param output: The output tensor.
+ * @param query: Input tensor query.
+ * @param key_cache: Input tensor cached key.
+ * @param value_cache: Input tensor cached value.
+ * @param head_mapping: No use now.
+ * @param scale: Scale.
+ * @param block_tables: Input tensor block table.
+ * @param context_lens: Input tensor context len.
+ * @param block_size: Block size.
+ * @param max_context_len: Max length of context.
+ * @param alibi_slopes: Input tensor alibi slopes.
+ * @param kv_cache_dtype: "int8" means int8, "auto" means fp16.
+ * @param k_scale: K_scale.
+ * @param k_zp: K_zp.
+ * @param v_scale: V_scale.
+ * @param v_zp: V_zp.
+ * @param out_scales: Scales for output.
+ * @param stream: Tops stream.
+ * @return topsatenStatus_t.
+ *
+ * @note Semantic<br>
+ * 1. Support kv_cache int8 quantization.AlignDown.
+ * 2. If out_stales is not None, the output needs to be quantized to
+ * INT8 data type based on out_scales.
+ *
+ * @note Flow<br>
+ * \image html paged_attention_v1_quant_flow.png
+ *
+ * @note Parameters<br>
+ * | Parameter Name     | Dimensionality                                                     | Type                  | Default             | Format | Description                                                                                                                                                                                                                                     |
+ * |--------------------|--------------------------------------------------------------------|-----------------------|---------------------|--------|-----------------------------------------------------------------------|
+ * | output             | [num_seqs, num_heads, head_size]                                   | fp16/bf16/<br>int8_t/ |                     | n/a    | Output tensor with shape(num_seqs, num_heads, head_size).             |
+ * | query              | [num_seqs, num_heads, head_size]                                   | fp16/bf16/            |                     | n/a    | Input tensor of query                                                 |
+ * | key_cache          | [num_blocks,<br>num_kv_heads,<br>head_size/x,<br>block_size,<br>x] | fp16/bf16/<br>int8_t/ |                     | n/a    | All the physical blocks of key.                                       |
+ * | value_cache        | [num_blocks,<br>num_kv_heads,<br>head_size,<br>block_size]         | fp16/bf16/<br>int8_t/ |                     | n/a    | All the physical blocks of value.                                     |
+ * | head_mapping       | [num_heads]                                                        | int32_t               | nullptr             | n/a    | No use now.                                                           |
+ * | scale              |                                                                    | float                 | 1 / sqrt(head_size) | n/a    | The scaling of QK^T before applying softmax.                          |
+ * | block_tables       | [num_seqs,<br>max_num_blocks_per_seq]                              | int32_t               |                     | n/a    | The block indexes for key_cache and value_cache.                      |
+ * | context_lens       | [num_seqs]                                                         | int32_t               |                     | n/a    | The context len of each sequence.                                     |
+ * | block_size         |                                                                    | int32_t               |                     | n/a    | The size of one block.                                                |
+ * | max_context_len    |                                                                    | int32_t               |                     | n/a    | The max len in context_lens tensor.                                   |
+ * | alibi_slopes       | [num_heads]                                                        | float                 |                     | n/a    | A bias is added to the attention score.                               |
+ * | kv_cache_dtype     |                                                                    | char*                 | "auto"              | n/a    | "int8" means kv-cache is int8 dtype, "auto" means fp16/bf16.          |
+ * | k_scale            |                                                                    | float                 | 1.0f                | n/a    | Scale quantizer for key.                                              |
+ * | k_zp               |                                                                    | float                 | 0.0f                | n/a    | Qzero quantizer for key                                               |
+ * | v_scale            |                                                                    | float                 | 1.0f                | n/a    | Scale quantizer for value.                                            |
+ * | v_zp               |                                                                    | float                 | 0.0f                | n/a    | Qzero quantizer for value.                                            |
+ * | out_scales         | [1] or [num_heads * head_size]                                     | fp16/bf16/            | None                | n/a    | Support scalar/vector, when it is a scalar, its size() value is 1,<br>or it can be None, representing non quantized output. |
+ * | stream             |                                                                    | topsStream_t          | nullptr             | n/a    | Tops stream handle.                                                   |
+ *
+ * @note Limitation<br>
+ * 1. The mem stride of key_cache must be [num_kv_heads * head_size * block_size, head_size * block_size, x, head_size, 1].
+ * 2. The mem stride of value_cache must be [num_kv_heads * head_size * block_size, head_size * block_size, 1, head_size].
+ *
+ */
+topsatenStatus_t TOPSATEN_EXPORT topsvllmPagedAttentionV1(
+    topsatenTensor& output, const topsatenTensor& query,
+    const topsatenTensor& key_cache, const topsatenTensor& value_cache,
+    const topsatenTensor& head_mapping, const topsatenScalar_t& scale,
+    const topsatenTensor& block_tables, const topsatenTensor& context_lens,
+    const topsatenScalar_t& block_size,
+    const topsatenScalar_t& max_context_len,
+    const topsatenTensor& alibi_slopes,
+    const char* kv_cache_dtype,
+    const topsatenScalar_t& k_scale, const topsatenScalar_t& k_zp,
+    const topsatenScalar_t& v_scale, const topsatenScalar_t& v_zp,
+    const topsatenTensor& out_scales,
+    topsStream_t stream = nullptr);
+```
+### 3.4 `topsatenScaledDotProductAttention`
+```c++
+/**
+ * @brief scaled dot product attention operator.
+ *
+ * @param output: The output tensor.
+ * @param query: Input tensor query.
+ * shape(batch, q_seq_len, q_heads, head_size).
+ * @param key: Input tensor key.
+ * @param value: Input tensor value.
+ * @param attn_mask: Attention mask shape(batch, q_head_num, q_seq_len, k_seq_len);
+ * or shape(q_seq_len, k_seq_len) should expand to (1, 1, q_seq_len, k_seq_len);
+ * or shape(k_seq_len) should expand to (1, 1, 1, k_seq_len).
+ * @param dropout_p: Dropout probability.
+ * @param is_causal: If true, assumes causal attention masking.
+ * @param scale: Scale value(1/sqrt(head_size).
+ * @param stream: Tops stream.
+ * @return topsatenStatus_t.
+ *
+ * @note Semantic<br>
+ * The core idea of ScaledDotProductAttention is to computes Multi-Head attention
+ * on query, key and value tensors, using an optional casual mask if passed.
+ *
+ * @note Flow<br>
+ * \image html sdp_flow.png
+ *
+ * @note Parameters<br>
+ * | Parameter Name     | Dimensionality                                                     | Type                  | Default             | Format | Description                                                                                                                                                                                                                                     |
+ * |--------------------|--------------------------------------------------------------------|-----------------------|---------------------|--------|---------------------------------------------------------------------|
+ * | output             | [batch, o_head_num, o_seq_len, head_size]                          | fp16/bf16/fp32/       |                     | n/a    | Output tensor.                                                      |
+ * | query              | [batch, q_head_num, q_seq_len, head_size]                          | fp16/bf16/fp32/       |                     | n/a    | Input tensor of query.                                              |
+ * | key                | [batch, k_head_num, kv_seq_len, head_size]                         | fp16/bf16/fp32/       |                     | n/a    | Input tensor of key.                                                |
+ * | value              | [batch, v_head_num, kv_seq_len, head_size]                         | fp16/bf16/fp32/       |                     | n/a    | Input tensor of value.                                              |
+ * | attn_mask          | [batch, q_head_num, q_seq_len, kv_seq_len]                         | fp16/bf16/fp32/bool/  |                     | n/a    | Attention mask.                                                     |
+ * | dropout_p          |                                                                    | float                 |                     | n/a    | Dropout probability.                                                |
+ * | is_causal          |                                                                    | bool                  |                     | n/a    | If true, assumes causal attention masking.                          |
+ * | scale              |                                                                    | float                 | 1 / sqrt(head_size) | n/a    | The scaling of QK^T before applying softmax.                        |
+ * | stream             |                                                                    | topsStream_t          | nullptr             | n/a    | Tops stream handle.                                                 |
+ *
+ * @note Limitation<br>
+ * 1. The value of dropout_p must be 0.0.
+ *
+ */
+topsatenStatus_t TOPSATEN_EXPORT topsatenScaledDotProductAttention(
+    topsatenTensor &output, const topsatenTensor &query,
+    const topsatenTensor &key, const topsatenTensor &value,
+    const topsatenTensor &attn_mask, const double dropout_p,
+    const bool is_causal, const topsatenScalar_t &scale,
     topsStream_t stream = nullptr);
 ```
