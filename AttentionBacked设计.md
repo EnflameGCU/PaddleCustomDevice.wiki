@@ -4,8 +4,8 @@
 | :---: | :---: | :---: | :---: |  :---: |
 | `1` | `topsfaFlashAttnVarlenFwd` | 支持变长 | `prefill` |  |
 | `2` | `topsvllmMemEfficientAttentionV1` | 支持变长，动态`mask` | `prefill`备选 |  |
-| `3` | `topsvllmPagedAttentionV1` |  | `3.0.0b1+3.1.0.20241023` |  |
-| `4` | `topsatenScaledDotProductAttention` | 基础算子 | `native`备选 |  |
+| `3` | `topsvllmPagedAttentionV1` |  | `decode` |  |
+| `4` | `topsatenScaledDotProductAttention` | 基础算子 | `native`备选 | 可作为对比 |
 ## 2. `AttentionBacked`接口
 ```python
 def forward_decode(
